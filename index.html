@@ -109,4 +109,415 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 80px
+      padding: 80px 0 40px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 6vw, 4.4rem);
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 28px;
+      background: linear-gradient(120deg, #ffffff 0%, var(--accent-gold) 45%, var(--accent-rose) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 30px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ff9bb5 0%, #ffd97d 100%);
+      color: #14172b;
+      font-weight: 600;
+      font-size: 1rem;
+      text-decoration: none;
+      box-shadow: 0 10px 30px rgba(255, 155, 181, 0.3);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .hero-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 36px rgba(255, 155, 181, 0.45);
+    }
+
+    /* Секции */
+    section {
+      padding: 76px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      margin-bottom: 12px;
+      color: #fff;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: var(--text-soft);
+      max-width: 540px;
+      margin: 0 auto 44px;
+      font-weight: 300;
+    }
+
+    /* Письмо */
+    .letter-card {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: clamp(28px, 5vw, 52px);
+      border-radius: 24px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      position: relative;
+    }
+
+    .letter-card::before {
+      content: "✨";
+      position: absolute;
+      top: -18px;
+      right: 28px;
+      font-size: 2rem;
+    }
+
+    .letter-greeting {
+      font-family: "Caveat", cursive;
+      font-size: 2.5rem;
+      color: var(--accent-gold);
+      margin-bottom: 18px;
+    }
+
+    .letter-text p {
+      color: var(--text-main);
+      font-size: 1.06rem;
+      margin-bottom: 16px;
+      font-weight: 300;
+    }
+
+    /* Полароид галерея */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 32px;
+      padding: 10px 0;
+    }
+
+    .polaroid {
+      background: #fdfbf7;
+      padding: 14px 14px 20px;
+      border-radius: 6px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4);
+      transform: rotate(var(--tilt, 0deg));
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+      cursor: pointer;
+    }
+
+    .polaroid:hover {
+      transform: rotate(0deg) translateY(-10px) scale(1.03);
+      box-shadow: 0 26px 55px rgba(0, 0, 0, 0.55);
+      z-index: 3;
+    }
+
+    .polaroid img {
+      width: 100%;
+      height: 310px;
+      object-fit: cover;
+      border-radius: 3px;
+      display: block;
+      background: #e6e2da;
+    }
+
+    .polaroid-caption {
+      font-family: "Caveat", cursive;
+      color: #2b2d42;
+      font-size: 1.6rem;
+      text-align: center;
+      margin-top: 12px;
+      line-height: 1.2;
+    }
+
+    /* Лайтбокс для увеличения фото */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 8, 20, 0.92);
+      backdrop-filter: blur(8px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 20;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+      padding: 20px;
+    }
+
+    .lightbox.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .lightbox img {
+      max-width: 90vw;
+      max-height: 80vh;
+      border-radius: 10px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+    }
+
+    .lightbox-caption {
+      font-family: "Caveat", cursive;
+      font-size: 2rem;
+      color: #fff;
+      margin-top: 14px;
+      text-align: center;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 24px;
+      right: 30px;
+      font-size: 2.2rem;
+      color: #fff;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    footer {
+      text-align: center;
+      padding: 40px 20px 60px;
+      color: var(--text-soft);
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+
+    /* Плавное появление */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <canvas id="snow-canvas"></canvas>
+
+  <!-- Новогодняя гирлянда -->
+  <div class="garland" id="garland"></div>
+
+  <div class="container">
+    <!-- Главный экран -->
+    <header class="hero">
+      <h1>С Новым годом!</h1>
+      <a href="#letter" class="hero-btn">Читать ↓</a>
+    </header>
+
+    <!-- Текст поздравления -->
+    <section id="letter" class="reveal">
+      <div class="letter-card">
+        <div class="letter-greeting">Фис, с Новым годом! ♥</div>
+        <div class="letter-text">
+          <p>
+            В этом году произойдёт куча разных событий помимо ЕГЭ и поступления,
+            и я надеюсь, всё получится. Желаю удачи, сил, здоровья, счастья —
+            чтобы всё получилось в этом году.
+          </p>
+          <p>
+            Как я уже говорил, что произнесу это 1000 раз — так вот, ты пипец
+            красивая) мега крутая и весёлая.
+          </p>
+          <p>
+            Спасибо за то, что ты есть, за то, что с тобой спокойно и хорошо.
+            Я очень рад всему, что происходит.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Галерея фото -->
+    <section id="gallery">
+      <h2 class="section-title">)) ♥</h2>
+      <p class="section-subtitle">Нажми на любую фотку</p>
+
+      <div class="gallery-grid">
+        <div class="polaroid" style="--tilt: -2.4deg;">
+          <img src="photo_2026-12-31_13-15-30.jpg" alt="Фото" />
+          <div class="polaroid-caption">красивая ✨</div>
+        </div>
+
+        <div class="polaroid" style="--tilt: 2.1deg;">
+          <img src="photo_2026-12-31_13-15-13.jpg" alt="Фото" />
+          <div class="polaroid-caption">вайб</div>
+        </div>
+
+        <div class="polaroid" style="--tilt: -1.6deg;">
+          <img src="photo_2026-12-31_13-15-37.jpg" alt="Фото" />
+          <div class="polaroid-caption">мега крутая</div>
+        </div>
+
+        <div class="polaroid" style="--tilt: 2.7deg;">
+          <img src="photo_2026-12-31_13-15-22.jpg" alt="Фото" />
+          <div class="polaroid-caption">67 67</div>
+        </div>
+
+        <div class="polaroid" style="--tilt: -2.2deg;">
+          <img src="photo_2026-12-31_13-15-06.jpg" alt="Фото" />
+          <div class="polaroid-caption">10/10</div>
+        </div>
+
+        <div class="polaroid" style="--tilt: 1.5deg;">
+          <img src="photo_2026-12-31_13-15-27.jpg" alt="Фото" />
+          <div class="polaroid-caption">уютно</div>
+        </div>
+
+        <div class="polaroid" style="--tilt: -2.6deg;">
+          <img src="photo_2026-12-31_13-15-39.jpg" alt="Фото" />
+          <div class="polaroid-caption">хехе</div>
+        </div>
+
+        <div class="polaroid" style="--tilt: 2.3deg;">
+          <img src="photo_2026-12-31_13-15-09.jpg" alt="Фото" />
+          <div class="polaroid-caption">лучшая</div>
+        </div>
+
+        <div class="polaroid" style="--tilt: -1.4deg;">
+          <img src="photo_2026-12-31_13-15-04.jpg" alt="Фото" />
+          <div class="polaroid-caption">на перерыве</div>
+        </div>
+
+        <div class="polaroid" style="--tilt: 2.5deg;">
+          <img src="photo_2026-12-31_13-15-34.jpg" alt="Фото" />
+          <div class="polaroid-caption">ну красотка</div>
+        </div>
+
+        <div class="polaroid" style="--tilt: -2.0deg;">
+          <img src="photo_2026-12-31_13-15-16.jpg" alt="Фото" />
+          <div class="polaroid-caption">супер</div>
+        </div>
+
+        <div class="polaroid" style="--tilt: 1.8deg;">
+          <img src="photo_2026-12-31_13-15-32.jpg" alt="Фото" />
+          <div class="polaroid-caption">химия)</div>
+        </div>
+
+        <div class="polaroid" style="--tilt: -2.5deg;">
+          <img src="photo_2026-12-31_13-15-25.jpg" alt="Фото" />
+          <div class="polaroid-caption">милота</div>
+        </div>
+
+        <div class="polaroid" style="--tilt: 2.0deg;">
+          <img src="photo_2026-12-31_13-15-20.jpg" alt="Фото" />
+          <div class="polaroid-caption">обожаю ♥</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    С Новым 2027 годом, Фис! ✨
+  </footer>
+
+  <!-- Лайтбокс -->
+  <div class="lightbox" id="lightbox">
+    <span class="lightbox-close" id="lightbox-close">&times;</span>
+    <img id="lightbox-img" src="" alt="" />
+    <div class="lightbox-caption" id="lightbox-caption"></div>
+  </div>
+
+  <script>
+    // Генерация гирлянды
+    const garland = document.getElementById("garland");
+    const bulbCount = Math.floor(window.innerWidth / 48);
+    for (let i = 0; i < bulbCount; i++) {
+      const bulb = document.createElement("div");
+      bulb.className = "bulb";
+      garland.appendChild(bulb);
+    }
+
+    // Снег на canvas
+    const canvas = document.getElementById("snow-canvas");
+    const ctx = canvas.getContext("2d");
+    let width = (canvas.width = window.innerWidth);
+    let height = (canvas.height = window.innerHeight);
+
+    const flakes = Array.from({ length: 90 }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      r: Math.random() * 2.8 + 0.8,
+      speed: Math.random() * 1.1 + 0.4,
+      drift: Math.random() * 0.6 - 0.3,
+      opacity: Math.random() * 0.65 + 0.25,
+    }));
+
+    function drawSnow() {
+      ctx.clearRect(0, 0, width, height);
+      flakes.forEach((f) => {
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 255, 255, ${f.opacity})`;
+        ctx.fill();
+
+        f.y += f.speed;
+        f.x += f.drift;
+
+        if (f.y > height) {
+          f.y = -5;
+          f.x = Math.random() * width;
+        }
+        if (f.x > width) f.x = 0;
+        if (f.x < 0) f.x = width;
+      });
+      requestAnimationFrame(drawSnow);
+    }
+    drawSnow();
+
+    window.addEventListener("resize", () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    });
+
+    // Появление секций при скролле
+    const reveals = document.querySelectorAll(".reveal");
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+          }
+        });
+      },
+      { threshold: 0.01 }
+    );
+    reveals.forEach((el) => observer.observe(el));
+
+    // Лайтбокс для фото
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightbox-img");
+    const lightboxCaption = document.getElementById("lightbox-caption");
+    const lightboxClose = document.getElementById("lightbox-close");
+
+    document.querySelectorAll(".polaroid").forEach((card) => {
+      card.addEventListener("click", () => {
+        const img = card.querySelector("img");
+        const caption = card.querySelector(".polaroid-caption");
+        lightboxImg.src = img.src;
+        lightboxCaption.textContent = caption.textContent;
+        lightbox.classList.add("active");
+      });
+    });
+
+    lightboxClose.addEventListener("click", () => lightbox.classList.remove("active"));
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) lightbox.classList.remove("active");
+    });
+  </script>
+</body>
+</html>
